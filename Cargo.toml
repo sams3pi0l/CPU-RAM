@@ -1,0 +1,23 @@
+[package]
+name = "cpu-ram"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+
+[[bin]]
+name = "CPU-RAM"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.33", default-features = false, features = ["default_fonts", "glow"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+raw-window-handle = "0.6"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = true

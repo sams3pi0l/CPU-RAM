@@ -1,0 +1,26 @@
+#include "version.h"
+
+1 ICON "assets/icon.ico"
+
+1 VERSIONINFO
+ FILEVERSION CPU_RAM_VERSION_NUM
+ PRODUCTVERSION CPU_RAM_VERSION_NUM
+ FILEOS 0x40004
+ FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "CPU-RAM"
+            VALUE "FileVersion", CPU_RAM_VERSION_TEXT
+            VALUE "OriginalFilename", "CPU-RAM.exe"
+            VALUE "ProductName", "CPU-RAM"
+            VALUE "ProductVersion", CPU_RAM_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
