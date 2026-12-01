@@ -32,3 +32,11 @@ cargo test --locked
 - `src/main.rs` contiene la finestra, i temi e la lettura delle metriche. `src/tray.rs` gestisce l'icona nell'area di notifica.
 - `assets/icon.png` è l'icona incorporata del widget e dell'area di notifica. Per sostituirla al volo, inserisci un PNG con lo stesso nome in una cartella `assets` accanto all'eseguibile e riavvia il programma. `assets/icon.ico` è l'icona dell'eseguibile. `tools/make_icon.py` rigenera e sovrascrive le due icone predefinite e richiede Python 3.
 - Per una nuova versione, aggiorna `version` in `Cargo.toml` e il titolo di questo README. Esegui `cargo build --release` per aggiornare anche `Cargo.lock`. I metadati di versione dell'eseguibile vengono generati da Cargo.
+
+## Versione
+
+- **v1.0.0** - Prima versione (1 dicembre 2026)
+
+## Autore
+
+**AleX**
