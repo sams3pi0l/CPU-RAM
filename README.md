@@ -1,4 +1,4 @@
-# CPU-RAM 1.0.0
+# CPU-RAM 1.1.0
 
 Widget desktop per Windows che mostra la percentuale di utilizzo di CPU e RAM. Le misure si aggiornano ogni tre secondi.
 
@@ -37,6 +37,7 @@ cargo test --locked
 ## Versione
 
 - **v1.0.0** - Prima versione (1 dicembre 2026)
+- **v1.1.0** - Memorizzazione dell'ultima posizione del widget (3 dicembre 2026)
 
 ## Autore
 
