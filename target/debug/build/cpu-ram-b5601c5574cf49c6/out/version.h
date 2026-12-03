@@ -1,0 +1,2 @@
+#define CPU_RAM_VERSION_NUM 1,0,0,0
+#define CPU_RAM_VERSION_TEXT "1.0.0"

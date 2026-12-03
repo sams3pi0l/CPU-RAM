@@ -1,0 +1,1 @@
+X:\Coding\CPU-RAM\target/position-build\release\CPU-RAM.exe: X:\Coding\CPU-RAM\assets/icon.ico X:\Coding\CPU-RAM\assets\icon.png X:\Coding\CPU-RAM\assets/icon.rc X:\Coding\CPU-RAM\build.rs X:\Coding\CPU-RAM\src\main.rs X:\Coding\CPU-RAM\src\position.rs X:\Coding\CPU-RAM\src\tray.rs

@@ -1,5 +1,6 @@
 #![windows_subsystem = "windows"]
 
+mod position;
 mod tray;
 
 use eframe::egui::{self, Align2, Color32, FontId, Pos2, Rect, Sense, Stroke, Vec2, ViewportCommand};
@@ -201,6 +202,7 @@ fn percentage(value: Option<f32>) -> String {
 }
 
 struct Monitor {
+    position: Option<position::WindowPosition>,
     tray: Option<tray::Tray>,
     tray_error: Option<String>,
     previous: Option<Snapshot>,
@@ -221,17 +223,18 @@ impl Monitor {
     fn new(creation: &eframe::CreationContext<'_>, icon: egui::IconData, screenshot: Option<PathBuf>) -> Self {
         creation.egui_ctx.set_zoom_factor(GADGET_SCALE);
         let ring_font = configure_ring_font(&creation.egui_ctx);
-        let (tray, tray_error) = if screenshot.is_none() {
-            let window = creation.window_handle().ok().and_then(|handle| match handle.as_raw() {
-                RawWindowHandle::Win32(handle) => Some(handle.hwnd.get() as usize),
-                _ => None,
-            });
-            match window.ok_or_else(|| "Finestra del monitor non disponibile".to_owned()).and_then(|window| tray::Tray::new(creation.egui_ctx.clone(), icon, window)) {
-                Ok(tray) => (Some(tray), None),
-                Err(error) => (None, Some(error)),
+        let window = creation.window_handle().ok().and_then(|handle| match handle.as_raw() {
+            RawWindowHandle::Win32(handle) => Some(handle.hwnd.get() as HWND),
+            _ => None,
+        });
+        let (tray, tray_error, position) = if screenshot.is_none() {
+            let position = window.and_then(position::WindowPosition::restore);
+            match window.ok_or_else(|| "Finestra del monitor non disponibile".to_owned()).and_then(|window| tray::Tray::new(creation.egui_ctx.clone(), icon, window as usize)) {
+                Ok(tray) => (Some(tray), None, position),
+                Err(error) => (None, Some(error), position),
             }
-        } else { (None, None) };
-        Self { tray, tray_error, previous: snapshot(), cpu: None, memory: memory_usage(), sampled: Instant::now(), warmed: false, large: true, theme: DEFAULT_THEME, ring_font, topmost: false, screenshot, frames: 0, shot_requested: false }
+        } else { (None, None, None) };
+        Self { position, tray, tray_error, previous: snapshot(), cpu: None, memory: memory_usage(), sampled: Instant::now(), warmed: false, large: true, theme: DEFAULT_THEME, ring_font, topmost: false, screenshot, frames: 0, shot_requested: false }
     }
 
     fn resize(&self, context: &egui::Context) {
@@ -412,7 +415,16 @@ fn ring_dial(
 impl eframe::App for Monitor {
     fn clear_color(&self, _visuals: &egui::Visuals) -> [f32; 4] { [0.0; 4] }
 
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        if let Some(position) = &mut self.position {
+            position.save();
+        }
+    }
+
     fn update(&mut self, context: &egui::Context, frame: &mut eframe::Frame) {
+        if let Some(position) = &mut self.position {
+            position.update();
+        }
         self.frames += 1;
         let interval = if self.warmed { Duration::from_secs(3) } else { Duration::from_millis(250) };
         if self.sampled.elapsed() >= interval {

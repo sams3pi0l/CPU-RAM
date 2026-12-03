@@ -23,6 +23,7 @@ cargo test --locked
 ## Uso
 
 - Trascina un quadrante per spostare il widget. Fai doppio clic per cambiare dimensione.
+- Il widget ricorda l'ultima posizione sul desktop e la ripristina anche quando si avvia tramite un'attività pianificata.
 - Il tasto destro apre il menu con dimensione, tema, **Sempre in primo piano** e **Chiudi**. Il tema iniziale è **Glass Rings**. **Classic** mostra i quadranti con lancette.
 - Passa il puntatore sui quadranti per vedere i dettagli. `--%` indica una misura in attesa.
 - I pulsanti `×` e `_` compaiono al passaggio del mouse. `×` ed Esc chiudono il programma. `_` nasconde il widget nell'area di notifica, da cui puoi ripristinarlo con un clic sull'icona.
